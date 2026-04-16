@@ -1,0 +1,6 @@
+simulacao_investimento_tempo.html
+simulacao_investimento_tempo.css
+simulacao_investimento_tempo_streamlit.py
+__pycache__/
+*.pyc
+*.pyo

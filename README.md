@@ -1,59 +1,87 @@
-# 🎓 Simulador de Património ao Final da Faculdade
+﻿# Simulador de Investimento no Tempo 📈
 
-**Calcula quanto dinheiro podes ter ao sair da faculdade com base nos teus hábitos e escolhas financeiras.**
+Aplicação em Streamlit para explorar, de forma simples e visual, o impacto do tempo, da taxa de rentabilidade e do montante mensal investido no património acumulado.
 
----
+O foco desta versão é o ficheiro [simulacao.py](simulacao.py).
 
-## ⚡ Destaques
+## O que a aplicação faz
 
-* 📊 **Número mágico**: estima o teu património final
-* 🥧 **Gráfico interativo** dos gastos mensais
-* 🚨 **Avisos automáticos** quando os gastos estão acima da média
-* 🔄 **Simulação alternativa** com part-time de 500€
-* 💡 Baseado na filosofia de que é possível sair da faculdade com **15k€ de colchão financeiro**
+A aplicação apresenta 4 cenários interativos, cada um pensado para responder a uma pergunta prática:
 
----
+1. **Colchão inicial** — como um montante inicial acelera o crescimento.
+2. **Começar cedo vs. maior rentabilidade** — o que compensa mais: tempo ou taxa?
+3. **Poupar mais vs. rentabilidade maior** — comparar disciplina vs. performance.
+4. **Simulação personalizada** — define o teu `montante inicial`, `aporte mensal`, `anos` e `taxa`.
 
-## 🚀 Demo
+Em todos os cenários, os cálculos assumem:
 
-```bash
-streamlit run faculdade_patrimonio.py
+- Aporte mensal constante
+- Capitalização mensal dos juros
+- Conversão da taxa anual para taxa mensal
+
+## Lógica de cálculo
+
+As funções principais em [simulacao.py](simulacao.py) são:
+
+- `grow_fv(monthly, rate, years, initial)`: calcula o valor final acumulado.
+- `grow_series(monthly, rate, years, initial)`: devolve a evolução anual da carteira (lista de valores por ano).
+
+Fórmula aplicada mês a mês:
+
+```
+valor = (valor + aporte_mensal) * (1 + taxa_mensal)
 ```
 
-O browser abrirá automaticamente a aplicação interativa.
+onde `taxa_mensal = taxa_anual / 100 / 12`.
 
----
+## Interface e visualização
 
-## 🧩 Como funciona
+- Layout com abas (`st.tabs`) para separar cenários.
+- Métricas resumidas com `st.metric` para visualizar resultados-chave.
+- Gráficos de evolução com `st.line_chart`.
+- Estilização leve via CSS embutido no próprio `simulacao.py`.
+- Rodapé reutilizável em [aux_functions.py](aux_functions.py).
 
-1. **Condições da faculdade**: anos, renda, ajuda dos pais, part-time
-2. **Gastos mensais**: alimentação, transporte, lazer, outros
-3. **Resultado final**:
+## Requisitos
 
-   * Poupança mensal estimada
-   * Património acumulado
-   * Pie chart interativo
-   * Simulação com part-time
+Instale as dependências listadas em [requirements.txt](requirements.txt):
 
----
+- `streamlit`
+- `numpy`
+- `plotly`
+- `yfinance`
+- `pandas`
+- `matplotlib`
 
-## 💻 Tecnologias
+Nota: o `simulacao.py` usa diretamente `streamlit` e o helper do rodapé; as restantes bibliotecas podem ser úteis para outros scripts no repositório.
 
-* [Streamlit](https://streamlit.io/) – interface interativa
-* [Plotly](https://plotly.com/python/) – gráficos modernos e responsivos
-* [NumPy](https://numpy.org/) – cálculos e operações
-* [Pandas](https://pandas.pydata.org/) – usado internamente pelo Plotly
+## Como executar
 
----
+1. Instalar dependências:
 
-## ⚠️ Aviso
+```bash
+pip install -r requirements.txt
+```
 
-Esta app é **educativa**. Não substitui consultoria financeira personalizada. Os resultados são estimativas com base nos inputs do utilizador.
+2. Iniciar a aplicação:
 
----
+```bash
+streamlit run simulacao.py
+```
 
-## 📌 Porquê usar
+3. Abrir no browser o endereço mostrado pelo Streamlit (normalmente `http://localhost:8501`).
 
-* Torna visível o impacto de **pequenas escolhas financeiras**
-* Ensina a **poupar e planear** ao longo da faculdade
-* Ferramenta **prática para estudantes**, criadores de conteúdo ou workshops de finanças pessoais
+## Exemplos rápidos
+
+- Exemplo 1 — começar já: `aporte=100€/mês`, `taxa=8%`, `anos=40` → ver evolução anual e total acumulado.
+- Exemplo 2 — impacto do colchão: adicionar `10.000€` iniciais e comparar com `0€`.
+
+Experimente combinar valores para ver o efeito de cada variável.
+
+## Aviso
+
+Ferramenta educativa. Este material não constitui aconselhamento financeiro profissional.
+
+## Contribuições
+
+Se quiseres melhorar o conteúdo, adicionar capturas de ecrã ou exemplos fixos, abre um PR ou pede-me para incluir esses elementos.
